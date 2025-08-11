@@ -1,0 +1,24 @@
+{
+    "cards": [
+        "Customer viewed an AutoBio:",
+        "You shared an AutoBio:",
+        "Customer is a New Lead:Autobio"
+    ],
+    "cardsForPhone": [
+        "You shared an AutoBio:",
+        "Customer is a New Lead:Autobio"
+    ],
+    "cardsForShareVideo":[
+        "You shared an AutoBio:",
+        "Customer is a New Lead:"
+    ],
+    "cardsForSearchExistingVideo":[
+        "shared a Video:",
+        "Customer is a New Lead:"
+    ],
+    "cardsForPreQualify":[
+        "You shared a Prequalify",
+        "was assigned to this customer.",
+        "You created a New Customer Record"
+    ]
+}

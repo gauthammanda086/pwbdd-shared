@@ -1,0 +1,45 @@
+{
+  "name": "pwbdd-shared",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "fetch-feature": "npx ts-node setup.ts",
+    "bddgen": "npx bddgen",
+    "tagging": "npx playwright test --grep 'smoke'",
+    "test": "npx playwright test",
+    "clear-allure": "rimraf allure-results && rimraf allure-report",
+    "test:qa": "cross-env TEST_ENV=qa npm run clear-allure && bddgen && cross-env TEST_ENV=qa npm run test",
+    "test:staging": "cross-env TEST_ENV=staging npm run clear-allure && bddgen && cross-env TEST_ENV=staging npm run test",
+    "test:prod": "cross-env TEST_ENV=production npm run clear-allure && bddgen && cross-env TEST_ENV=production npm run test",
+    "test:tagging": "cross-env TEST_ENV=productionsupport npm run clear-allure && bddgen && cross-env TEST_ENV=production playwright test -c playwright.config.ts --grep=\"@MeteorDefefct\"",
+    "allure:generate": "allure generate ./allure-results --clean",
+    "allure:open": "allure open ./allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "ci:install": "npm ci && npx playwright install --with-deps chromium",
+    "ci:test": "npm run bddgen && npm run test",
+
+    "bs:clear-and-gen": "cross-env TEST_ENV=production npm run clear-allure && bddgen",
+    "bs:run-tests": "cross-env TEST_ENV=production playwright test --config=./playwright.config.ts --grep=\"@bsprod\"",
+    "sample-test": "npm run bs:clear-and-gen && npx browserstack-node-sdk playwright test --config=./playwright.config.ts",
+    "sample-test-tag": "npm run bs:clear-and-gen && npx browserstack-node-sdk playwright test --config=./playwright.config.ts --grep=\"@bsprod\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@playwright/test": "latest",
+    "@types/node": "^20.14.10",
+    "allure-playwright": "^3.0.0-beta.6",
+    "browserstack-node-sdk": "latest",
+    "cross-env": "^7.0.3",
+    "otplib": "^12.0.1",
+    "playwright-bdd": "^6.6.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "date-fns-tz": "^3.2.0",
+    "moment-timezone": "^0.5.46"
+  }
+}
